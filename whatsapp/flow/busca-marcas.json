@@ -1,0 +1,171 @@
+{
+  "version": "7.2",
+  "routing_model": {
+    "IDENTIFICACAO": ["CLASSES"],
+    "CLASSES": []
+  },
+  "screens": [
+    {
+      "id": "IDENTIFICACAO",
+      "title": "Busca de marca",
+      "data": {},
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "form",
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "Consulta de marca no INPI"
+              },
+              {
+                "type": "TextBody",
+                "text": "Informe o nome e as classes. A pesquisa leva alguns minutos e o PDF volta nesta conversa."
+              },
+              {
+                "type": "TextInput",
+                "name": "nome",
+                "label": "Seu nome",
+                "input-type": "text",
+                "required": true,
+                "helper-text": "Como a carta deve cumprimentar o cliente."
+              },
+              {
+                "type": "TextInput",
+                "name": "marca",
+                "label": "Nome da marca",
+                "input-type": "text",
+                "required": true,
+                "helper-text": "O sinal que será pesquisado."
+              },
+              {
+                "type": "TextInput",
+                "name": "radical",
+                "label": "Radical extra",
+                "input-type": "text",
+                "required": false,
+                "helper-text": "Opcional. Ex.: ANA para a marca ANJO."
+              },
+              {
+                "type": "Footer",
+                "label": "Continuar",
+                "on-click-action": {
+                  "name": "navigate",
+                  "next": {
+                    "type": "screen",
+                    "name": "CLASSES"
+                  },
+                  "payload": {
+                    "nome": "${form.nome}",
+                    "marca": "${form.marca}",
+                    "radical": "${form.radical}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CLASSES",
+      "title": "Classes de Nice",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "nome": {
+          "type": "string",
+          "__example__": "Greice"
+        },
+        "marca": {
+          "type": "string",
+          "__example__": "Mila"
+        },
+        "radical": {
+          "type": "string",
+          "__example__": ""
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "form",
+            "children": [
+              {
+                "type": "TextBody",
+                "text": "Até três classes. A primeira é obrigatória. Deixe as outras em branco se não for usar."
+              },
+              {
+                "type": "TextInput",
+                "name": "classe_1",
+                "label": "Classe 1",
+                "input-type": "text",
+                "required": true,
+                "helper-text": "Número de 1 a 45. Ex.: 25"
+              },
+              {
+                "type": "TextArea",
+                "name": "atividade_1",
+                "label": "Atividade 1",
+                "required": true,
+                "helper-text": "O que a marca faz nessa classe."
+              },
+              {
+                "type": "TextInput",
+                "name": "classe_2",
+                "label": "Classe 2",
+                "input-type": "text",
+                "required": false,
+                "helper-text": "Opcional. Ex.: 35"
+              },
+              {
+                "type": "TextArea",
+                "name": "atividade_2",
+                "label": "Atividade 2",
+                "required": false,
+                "helper-text": "Opcional."
+              },
+              {
+                "type": "TextInput",
+                "name": "classe_3",
+                "label": "Classe 3",
+                "input-type": "text",
+                "required": false,
+                "helper-text": "Opcional."
+              },
+              {
+                "type": "TextArea",
+                "name": "atividade_3",
+                "label": "Atividade 3",
+                "required": false,
+                "helper-text": "Opcional."
+              },
+              {
+                "type": "Footer",
+                "label": "Pedir a busca",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "nome": "${data.nome}",
+                    "marca": "${data.marca}",
+                    "radical": "${data.radical}",
+                    "classe_1": "${form.classe_1}",
+                    "atividade_1": "${form.atividade_1}",
+                    "classe_2": "${form.classe_2}",
+                    "atividade_2": "${form.atividade_2}",
+                    "classe_3": "${form.classe_3}",
+                    "atividade_3": "${form.atividade_3}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

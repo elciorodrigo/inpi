@@ -1,0 +1,11 @@
+.git
+.venv
+app/.venv
+**/__pycache__
+**/*.pyc
+saida
+.env
+.DS_Store
+docs
+images
+agent-transcripts

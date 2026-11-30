@@ -1,0 +1,50 @@
+# Sobe o webhook do INPI para o Nginx Proxy Manager.
+#
+# Na VPS, uma vez:
+#   docker network create proxy
+# No compose do Nginx Proxy Manager, o serviço também entra na rede "proxy".
+# Se a rede tiver outro nome, defina PROXY_NETWORK no .env.
+#
+# Proxy Host no NPM:
+#   Domain: inpi.solucoesdigitais.io
+#   Scheme: http
+#   Forward Hostname: inpi
+#   Forward Port: 8000
+#   Block Common Exploits: ligado
+#   Websockets: desligado
+#   SSL: Let's Encrypt, Force SSL
+#
+# O webhook oficial da Meta continua no outro servidor.
+# Esse servidor encaminha a resposta do Flow para:
+#   POST https://inpi.solucoesdigitais.io/consulta
+#   Header: X-Inpi-Token: o valor de INPI_FORWARD_TOKEN
+
+services:
+  inpi:
+    build: .
+    image: inpi-busca:local
+    container_name: inpi
+    restart: unless-stopped
+    environment:
+      PORT: "8000"
+      TZ: America/Sao_Paulo
+      PUBLIC_URL: ${PUBLIC_URL:-https://inpi.solucoesdigitais.io}
+      GRAPH_VERSION: ${GRAPH_VERSION:-v21.0}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_BUSINESS_ACCOUNT_ID: ${WHATSAPP_BUSINESS_ACCOUNT_ID:-}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
+      WHATSAPP_FLOW_ID: ${WHATSAPP_FLOW_ID:-}
+      INPI_FORWARD_TOKEN: ${INPI_FORWARD_TOKEN:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./saida:/srv/saida
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-proxy}
