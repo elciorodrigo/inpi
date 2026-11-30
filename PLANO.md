@@ -144,12 +144,12 @@ A ligação entre os dois é um encaminhamento. O servidor de WhatsApp, ao recon
 
 ## 9. Docker e o domínio
 
-O serviço sobe com Docker Compose, atrás do Nginx Proxy Manager. O hostname público é `inpi.solucoesdigitais.io`. O container escuta a porta 8000, publicada no host na mesma porta, na rede Docker `proxy`, com o nome `inpi`.
+O serviço sobe com Docker Compose, atrás do Nginx Proxy Manager. O hostname público é `inpi.solucoesdigitais.io`. O container escuta a porta 8000 só na rede Docker do proxy, com o nome `inpi`. Essa porta não é publicada no host, porque a 8000 do servidor já pertence ao Portainer. Na VPS a rede existente é `nginx-proxy_default`.
 
 ```bash
 cp .env.example .env
-# preencher o token, o id do número, o segredo do app, o verify token e o id do Flow
-docker network create proxy
+# preencher o token, o id do número e o INPI_FORWARD_TOKEN
+# PROXY_NETWORK=nginx-proxy_default
 docker compose up -d --build
 ```
 

@@ -1,9 +1,7 @@
-# Sobe o webhook do INPI para o Nginx Proxy Manager.
-#
-# Na VPS, uma vez:
-#   docker network create proxy
-# No compose do Nginx Proxy Manager, o serviço também entra na rede "proxy".
-# Se a rede tiver outro nome, defina PROXY_NETWORK no .env.
+# Sobe o app na rede que o Nginx Proxy Manager já usa.
+# Na VPS atual essa rede é nginx-proxy_default (PROXY_NETWORK no .env).
+# A porta 8000 fica só dentro do container: o host já entrega 8000 ao Portainer.
+# O NPM alcança o container pelo nome inpi, na mesma rede.
 #
 # Proxy Host no NPM:
 #   Domain: inpi.solucoesdigitais.io
@@ -37,8 +35,6 @@ services:
       WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
       WHATSAPP_FLOW_ID: ${WHATSAPP_FLOW_ID:-}
       INPI_FORWARD_TOKEN: ${INPI_FORWARD_TOKEN:-}
-    ports:
-      - "8000:8000"
     volumes:
       - ./saida:/srv/saida
     networks:
